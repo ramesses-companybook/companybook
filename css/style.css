@@ -1,0 +1,68 @@
+body{
+margin:0;
+background:linear-gradient(
+135deg,
+#d7d7d7 0%,
+#f7f7f7 100%
+);
+font-family:sans-serif;
+}
+
+.toolbar{
+text-align:center;
+padding:20px;
+background:#fff;
+box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+button{
+background:#c79b58;
+color:#fff;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+font-size:14px;
+}
+
+#pageInfo{
+margin:0 15px;
+font-weight:bold;
+}
+
+.book-container{
+display:flex;
+justify-content:center;
+padding:30px;
+}
+
+#flipbook{
+width:1200px;
+height:850px;
+margin:auto;
+box-shadow:
+0 25px 80px rgba(0,0,0,.25);
+border-radius:10px;
+overflow:visible;
+}
+
+.page{
+background:#fff;
+overflow:hidden;
+}
+
+.page img{
+width:100%;
+height:100%;
+object-fit:contain;
+display:block;
+}
+
+@media(max-width:768px){
+
+#flipbook{
+width:95vw;
+height:130vw;
+}
+
+}
