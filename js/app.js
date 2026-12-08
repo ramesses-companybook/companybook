@@ -12,6 +12,8 @@ size:"fixed",
 
 showCover:true,
 
+autoSize:false,
+
 usePortrait:false,
 
 mobileScrollSupport:true,
