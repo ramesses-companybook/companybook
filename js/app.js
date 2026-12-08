@@ -1,58 +1,59 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+if(window.innerWidth > 768){
+
 const pageFlip = new St.PageFlip(
-    document.getElementById("flipbook"),
-    {
-        width: 600,
-        height: 850,
+document.getElementById("flipbook"),
+{
+width:600,
+height:850,
 
-        size: "fixed",
+size:"fixed",
 
-        showCover: true,
+showCover:true,
 
-        // スマホ時1ページ表示
-        usePortrait: true,
+usePortrait:false,
 
-        mobileScrollSupport: true,
+mobileScrollSupport:true,
 
-        drawShadow: true,
+drawShadow:true,
 
-        maxShadowOpacity: 0.4,
+maxShadowOpacity:0.4,
 
-        flippingTime: 700,
-
-        autoSize: true
-    }
+flippingTime:700
+}
 );
 
 pageFlip.loadFromHTML(
-    document.querySelectorAll(".page")
+document.querySelectorAll(".page")
 );
 
 const pageInfo =
-    document.getElementById("pageInfo");
+document.getElementById("pageInfo");
 
-pageFlip.on("flip", (e) => {
+pageFlip.on("flip",(e)=>{
 
-    pageInfo.textContent =
-        `${e.data + 1} / ${pageFlip.getPageCount()}`;
+pageInfo.textContent =
+`${e.data + 1} / ${pageFlip.getPageCount()}`;
 
 });
 
 document
-    .getElementById("nextBtn")
-    .addEventListener("click", () => {
+.getElementById("nextBtn")
+.addEventListener("click",()=>{
 
-        pageFlip.flipNext();
+pageFlip.flipNext();
 
-    });
+});
 
 document
-    .getElementById("prevBtn")
-    .addEventListener("click", () => {
+.getElementById("prevBtn")
+.addEventListener("click",()=>{
 
-        pageFlip.flipPrev();
+pageFlip.flipPrev();
 
-    });
+});
+
+}
 
 });
