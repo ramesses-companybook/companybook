@@ -12,9 +12,8 @@ linear-gradient(
 .toolbar{
 text-align:center;
 padding:15px;
-background:#ffffff;
-box-shadow:
-0 3px 15px rgba(0,0,0,.08);
+background:#fff;
+box-shadow:0 3px 15px rgba(0,0,0,.08);
 position:sticky;
 top:0;
 z-index:999;
@@ -40,7 +39,6 @@ display:flex;
 justify-content:center;
 align-items:center;
 padding:20px;
-overflow:hidden;
 }
 
 #flipbook{
@@ -49,8 +47,6 @@ height:850px;
 margin:auto;
 box-shadow:
 0 25px 80px rgba(0,0,0,.25);
-border-radius:10px;
-overflow:visible;
 }
 
 .page{
@@ -65,50 +61,39 @@ object-fit:contain;
 display:block;
 }
 
-.stf__parent{
-margin:auto;
+/* スマホ版は非表示 */
+#mobileBook{
+display:none;
 }
 
-/* スマホ */
-@media (max-width:768px){
+/* ===== スマホ ===== */
 
-body{
-overflow-x:hidden;
+@media(max-width:768px){
+
+#pcBook{
+display:none;
 }
 
 .toolbar{
-padding:10px;
+display:none;
 }
 
-button{
-padding:8px 12px;
-font-size:12px;
+#mobileBook{
+display:block;
+padding:0;
+margin:0;
 }
 
-#pageInfo{
-font-size:13px;
+#mobileBook img{
+display:block;
+width:100%;
+height:auto;
+margin:0;
+padding:0;
 }
 
-.book-container{
-padding:10px;
-}
-
-#flipbook{
-width:95vw;
-height:135vw;
-max-height:90vh;
-box-shadow:
-0 10px 30px rgba(0,0,0,.2);
-}
-
-}
-
-/* 小さいスマホ */
-@media (max-width:480px){
-
-#flipbook{
-width:98vw;
-height:140vw;
+body{
+background:#fff;
 }
 
 }
