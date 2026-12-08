@@ -6,22 +6,22 @@ const pageFlip = new St.PageFlip(
         width: 600,
         height: 850,
 
-        // ←重要
         size: "fixed",
 
-        // 表紙あり
         showCover: true,
 
-        // PCでは見開き固定
-        usePortrait: false,
+        // スマホ時1ページ表示
+        usePortrait: true,
 
         mobileScrollSupport: true,
 
         drawShadow: true,
 
-        maxShadowOpacity: 0.5,
+        maxShadowOpacity: 0.4,
 
-        flippingTime: 800
+        flippingTime: 700,
+
+        autoSize: true
     }
 );
 
@@ -32,7 +32,6 @@ pageFlip.loadFromHTML(
 const pageInfo =
     document.getElementById("pageInfo");
 
-// ページ番号更新
 pageFlip.on("flip", (e) => {
 
     pageInfo.textContent =
@@ -40,7 +39,6 @@ pageFlip.on("flip", (e) => {
 
 });
 
-// 次へ
 document
     .getElementById("nextBtn")
     .addEventListener("click", () => {
@@ -49,7 +47,6 @@ document
 
     });
 
-// 前へ
 document
     .getElementById("prevBtn")
     .addEventListener("click", () => {
